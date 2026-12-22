@@ -1,0 +1,16 @@
+# TD-DFT gradient of one excited state. One template serves every root and basis:
+# {{name}} values come from [orca.vars] in md.toml; {{charge}}, {{multiplicity}} from [system];
+# {{nprocs}} from [orca] nprocs (default: the Slurm task count); {{coords}} is filled in each step.
+%pal nprocs {{nprocs}} end
+! LibXC(B3LYP) D3 DKH2 {{basis}} TightSCF EnGrad
+%tddft
+  nroots {{nroots}}
+  orbwin[0] = 0,0,-1,-1
+  xasloc[0] = {{xasloc}}       # MO range localised before TD-DFT; -1,-1 = off
+  tda false
+  iroot {{iroot}}
+end
+%maxcore {{maxcore}}
+* xyz {{charge}} {{multiplicity}}
+{{coords}}
+*

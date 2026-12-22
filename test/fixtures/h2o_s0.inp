@@ -1,0 +1,7 @@
+# Smoke-test template: ground-state gradient of water.
+%pal nprocs {{nprocs}} end
+! B3LYP D3 def2-SVP TightSCF EnGrad
+%maxcore 1000
+* xyz {{charge}} {{multiplicity}}
+{{coords}}
+*

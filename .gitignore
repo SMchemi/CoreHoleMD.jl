@@ -1,0 +1,13 @@
+# Resolved per Julia version by Pkg.instantiate(); not shipped
+Manifest.toml
+
+# Run output and scratch
+*_output/
+output/
+logs/
+fort.*
+aimd.*.out
+aimd.*.err
+
+# Local editor / agent settings
+.claude/settings.local.json

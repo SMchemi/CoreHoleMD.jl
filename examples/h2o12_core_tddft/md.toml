@@ -1,0 +1,38 @@
+# (H2O)12, core-excited state 18, B3LYP-D3/DKH2/def2-TZVPD, 0.5 fs x 40 steps.
+# The settings core_18_05fs_tzvpd_output was made with (that run used ORCA 6.0.1), written as
+# one input file for ORCA 7.0.0.
+# Relative paths are relative to this file. Submit with:
+#   /path/to/CoreHoleMD.jl/slurm/submit_md.sh <partition> <ncpu> md.toml
+
+[system]
+geometry = "h2o12-0K-tzvpd.xyz"   # Angstrom
+velocities = "h2o12-0K.dat"       # Angstrom/fs; leave out to start at rest
+charge = 0
+multiplicity = 1
+# Default masses are those of the most abundant isotope. The earlier runs used these:
+masses = { O = 15.99491, H = 1.00784 }
+
+[md]
+dt_fs = 0.5                       # or dt_au = 20.67 (atomic units of time); give exactly one
+n_steps = 40
+save_every = 1
+print_every = 1
+
+[orca]
+executable = "/path/to/orca"      # or "orca" if it is on PATH
+template = "core_tddft.inp"
+# mpi_prefix = "/path/to/openmpi"  # for %pal runs, if the OpenMPI ORCA was built with is not on PATH
+keep_files = "all"                        # "essential" keeps only .inp .out .err .engrad .gbw
+
+[orca.vars]
+basis = "def2-TZVPD"
+nroots = 30
+iroot = 18
+maxcore = 3500
+xasloc = "-1,-1"     # XASLoc[0] off. "0,11" localises the 12 O 1s MOs (Pipek-Mezey) before TD-DFT;
+                     # orbwin[0] = 0,0 then takes the 1s of the first O in the geometry. Keep it off
+                     # for MD: ORCA 7.0.0's XASLoc energy is off by e(loc) - e(MO 0) (README).
+
+[output]
+dir = "core_18_05fs_tzvpd_output"
+prefix = "md_run"

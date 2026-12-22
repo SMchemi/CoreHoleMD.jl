@@ -1,0 +1,20 @@
+# TD-DFT gradient of one O 1s core-excited state. {{name}} values come from [orca.vars] in md.toml;
+# {{charge}}, {{multiplicity}} from [system]; {{nprocs}} from [orca] nprocs (default: the Slurm task
+# count); {{coords}} is filled in each step.
+# VeryTightSCF and the tight TD-DFT convergence (etol, rtol) keep the energy noise below the drift
+# being measured; TightSCF leaves 1-4e-5 Ha of noise in core-excitation energies (README).
+%pal nprocs {{nprocs}} end
+! LibXC(B3LYP) D3 DKH2 {{basis}} VeryTightSCF EnGrad
+%tddft
+  nroots {{nroots}}
+  orbwin[0] = 0,0,-1,-1        # donors: MO 0 only, the deeper of the two O 1s
+  xasloc[0] = {{xasloc}}       # MO range localised before TD-DFT; -1,-1 = off
+  tda false
+  etol 1e-9
+  rtol 1e-7
+  iroot {{iroot}}
+end
+%maxcore {{maxcore}}
+* xyz {{charge}} {{multiplicity}}
+{{coords}}
+*

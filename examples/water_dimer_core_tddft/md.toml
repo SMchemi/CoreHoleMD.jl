@@ -1,0 +1,34 @@
+# Water dimer, O 1s core-excited state, B3LYP-D3/DKH2/def2-TZVPD TD-DFT, 0.25 fs x 40 steps from rest.
+# The hole is in MO 0, the deeper O 1s (on the second O). The two O 1s levels are 0.078 Ha apart, so
+# the hole stays on that O and E_tot is conserved (README, "Energy conservation with TD-DFT forces").
+# About 13 s per step on one core with ORCA 7.0.0; max |E_tot - E_tot(0)| = 1.9e-5 Ha over the 10 fs.
+# Relative paths are relative to this file. Submit with:
+#   /path/to/CoreHoleMD.jl/slurm/submit_md.sh <partition> <ncpu> md.toml
+
+[system]
+geometry = "dimer.xyz"            # Angstrom; no velocities: the run starts at rest
+charge = 0
+multiplicity = 1
+
+[md]
+dt_fs = 0.25                      # or dt_au = 10.335 (atomic units of time); give exactly one
+n_steps = 40
+save_every = 1
+print_every = 1
+
+[orca]
+executable = "/path/to/orca"      # or "orca" if it is on PATH
+template = "core_tddft.inp"
+# mpi_prefix = "/path/to/openmpi"  # for %pal runs, if the OpenMPI ORCA was built with is not on PATH
+keep_files = "essential"          # keep only .inp .out .err .engrad .gbw of each step
+
+[orca.vars]
+basis = "def2-TZVPD"
+nroots = 5
+iroot = 1                         # lowest state with the hole in MO 0
+maxcore = 1000
+xasloc = "-1,-1"                  # XASLoc off; keep it off for MD (README)
+
+[output]
+dir = "dimer_core_output"
+prefix = "md_run"

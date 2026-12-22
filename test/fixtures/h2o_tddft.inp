@@ -1,0 +1,15 @@
+# Smoke-test template: S1 gradient of water, small and fast.
+# LibXC(B3LYP): ORCA 6.1.1 and 7.0.0 refuse the TD-DFT gradient with the native B3LYP
+# ("Third functional derivative of a B88 exchange-containing functional ... not available
+# natively"). ORCA 6.0.1 accepted it.
+%pal nprocs {{nprocs}} end
+! LibXC(B3LYP) D3 def2-SVP TightSCF EnGrad
+%tddft
+  nroots {{nroots}}
+  iroot {{iroot}}
+  tda false
+end
+%maxcore 1000
+* xyz {{charge}} {{multiplicity}}
+{{coords}}
+*
